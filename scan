@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Simple network scan script
+if [ -z "$1" ]; then
+  echo "Usage: ./scan.sh <network>"
+  exit 1
+fi
+
+nmap -sP $1 | tee scan_results.txt
+echo "Scan complete. Results saved in scan_results.txt"
